@@ -155,8 +155,8 @@ The mode is picked from the PR's head branch (`release_from` input, default `sta
 - A Linux machine (x64 or arm64) with systemd, `sudo`, `git`, `curl`, `python3` (3.9+) and [`gh`](https://cli.github.com)
   logged in as an admin of the repository. It only makes outgoing connections; no inbound port is needed.
 - A model: either an API key for a provider that Pi supports (`pi --list-models` after install), or a local server with an
-  OpenAI-compatible API (see [Local models](#local-models)). The default model is `zai/glm-5.3-flash`, which needs a Z.ai
-  key; set the `model` input to use another one.
+  OpenAI-compatible API (see [Local models](#local-models)). The default model is `openai-codex/gpt-6-luna`, which uses a
+  ChatGPT subscription (Plus or Pro) through a sign-in; set the `model` input to use another one.
 
 ## Install on a Linux machine
 
@@ -179,6 +179,14 @@ sudo -u ai-review nano /opt/ai-review/.config/ai-review/env
 ```
 
 `pi --help` lists every provider and its variable.
+
+The default model, `openai-codex/gpt-6-luna`, uses no key: sign the runner user in with a ChatGPT account once (it shows a
+code to enter in any browser, and the login is kept and refreshed in `/opt/ai-review/.pi-agent/auth.json`). Use an
+account login of its own for this user; do not copy another tool's login, the refresh tokens are single use.
+
+```sh
+sudo -u ai-review env PI_CODING_AGENT_DIR=/opt/ai-review/.pi-agent /opt/ai-review/pi/pi auth login openai-codex --no-browser
+```
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -227,7 +235,8 @@ sudo -u ai-review ./config.sh remove --token "$(gh api -X POST repos/<owner>/<re
        uses: tyfnacici/ai-review/.github/workflows/review.yml@main
        with:
          runs_on: '["self-hosted", "ai-review"]'
-         model: zai/glm-5.3-flash
+         model: openai-codex/gpt-6-luna
+         thinking: high
    ```
 3. Create the label once: `gh label create ai-review -R <owner>/<repo> --description "Run the AI review again"`.
 4. Enable *Settings > Actions > General > Allow GitHub Actions to create and approve pull requests* so the bot can approve.
@@ -244,8 +253,8 @@ sudo -u ai-review ./config.sh remove --token "$(gh api -X POST repos/<owner>/<re
 | Input | Default | Meaning |
 |---|---|---|
 | `runs_on` | `["self-hosted", "ai-review"]` | Runner labels (JSON list) |
-| `model` | `zai/glm-5.3-flash` | Pi model spec (`provider/model`); `pi --list-models` lists them, e.g. `zai/glm-5.3` for deeper and slower reviews, or `local/<id>` for a [local model](#local-models) |
-| `thinking` | `medium` | Pi thinking level (`off` ... `max`); lower is faster |
+| `model` | `openai-codex/gpt-6-luna` | Pi model spec (`provider/model`); `pi --list-models` lists them, e.g. `zai/glm-5.3-flash` with a Z.ai key, or `local/<id>` for a [local model](#local-models) |
+| `thinking` | `high` | Pi thinking level (`off` ... `max`); lower is faster, `medium` is a good middle |
 | `parallel` | `1` | Follow-up calls at once for a follow-up larger than one batch; keep 1 on plans with low concurrency |
 | `batch_chars` | `120000` | Diff characters per review call; larger diffs are split into batches |
 | `time_budget` | `15` | Minutes for the whole review; `0` = no limit |

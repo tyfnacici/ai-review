@@ -14,7 +14,7 @@ PI="$HOME/pi/pi"
 [ -x "$PI" ] || PI=pi
 rc=0
 flock -w "${LOCK_WAIT:-1800}" -E 75 "$HOME/.ai-review-model.lock" python3 -I "$HERE/review.py" --repo "$REPO" --pr "$PR" \
-  --workdir "$WORKDIR" --pi "$PI" --model "${MODEL:-zai/glm-5.3-flash}" --thinking "${THINKING:-medium}" \
+  --workdir "$WORKDIR" --pi "$PI" --model "${MODEL:-openai-codex/gpt-6-luna}" --thinking "${THINKING:-high}" \
   --parallel "${PARALLEL:-1}" --batch-chars "${BATCH_CHARS:-120000}" \
   --time-budget "${TIME_BUDGET:-15}" --mode "${MODE:-feature}" || rc=$?
 if [ "$rc" -eq 75 ]; then

@@ -11,11 +11,11 @@ on:
       model:
         description: Pi model spec (provider/model)
         type: string
-        default: zai/glm-5.3-flash
+        default: openai-codex/gpt-6-luna
       thinking:
         description: Pi thinking level
         type: string
-        default: medium
+        default: high
       parallel:
         description: Follow-up calls at once for a large follow-up; keep 1 on plans with low concurrency
         type: number
