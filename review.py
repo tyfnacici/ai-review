@@ -10,13 +10,13 @@ checkout, so PRs of any size work; a PR larger than one batch gets a broad revie
 each file's diff cut to a fair share or shown as an outline, P0-P2 only.
 
 Usage: review.py --repo owner/name --pr N --workdir <checkout at PR head>
-                 [--mode feature|release] [--model zai/glm-5.3-flash] [--thinking medium] [--parallel 1]
+                 [--mode feature|release] [--model openai-codex/gpt-6-luna] [--thinking high] [--parallel 1]
                  [--batch-chars 120000] [--time-budget 15] [--pi pi] [--dry-run]
 The time budget (minutes) caps the whole review: two minutes before the end the agent is told to stop
 exploring and answer, at the end it is stopped. Pi runs in RPC mode, so the job log shows every tool call,
 provider retry (e.g. HTTP 429) and the tokens used.
 Feature mode reviews one change in depth; release mode (e.g. staging -> main) looks at the combined effect.
-Needs: gh (authenticated via GH_TOKEN), pi, and the model provider's API key in the environment (e.g. ZAI_API_KEY).
+Needs: gh (authenticated via GH_TOKEN), pi, and the model provider's API key in the environment (e.g. ZAI_API_KEY) or a ChatGPT login for openai-codex/... models.
 Project rules come from CLAUDE.md / AGENTS.md / .github/ai-review.md on the BASE branch.
 """
 import argparse
@@ -703,8 +703,8 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--pr", required=True, type=int)
     ap.add_argument("--workdir", required=True)
-    ap.add_argument("--model", default="zai/glm-5.3-flash")
-    ap.add_argument("--thinking", default="medium")
+    ap.add_argument("--model", default="openai-codex/gpt-6-luna")
+    ap.add_argument("--thinking", default="high")
     ap.add_argument("--parallel", type=int, default=1, help="follow-up calls at once")
     ap.add_argument("--batch-chars", type=int, default=120_000)
     ap.add_argument("--time-budget", type=float, default=15, help="minutes for the whole review; 0 = no limit")

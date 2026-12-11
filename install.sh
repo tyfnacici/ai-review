@@ -63,7 +63,7 @@ sudo install -d -o "$U" -g "$U" -m 700 "$H/.config" "$H/.config/ai-review" "$H/.
 if [ -n "${KEY_FILE:-}" ]; then
   sudo install -o "$U" -g "$U" -m 600 "$KEY_FILE" "$H/.config/ai-review/env"
 elif ! sudo test -f "$H/.config/ai-review/env"; then
-  printf '# API key for the provider of the review model, e.g.\n# ZAI_API_KEY=...\n# ANTHROPIC_API_KEY=...\n' \
+  printf '# API key for the provider of the review model, e.g.\n# ZAI_API_KEY=...\n# ANTHROPIC_API_KEY=...\n# (openai-codex/... models need no key: sign in with ChatGPT, see the README)\n' \
     | sudo -u "$U" tee "$H/.config/ai-review/env" >/dev/null
   sudo chmod 600 "$H/.config/ai-review/env"
 fi
